@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Self-Assessment Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+    @bottom-center {
+      content: "QualityTrace · qualitytrace.au@gmail.com · Page " counter(page) " of " counter(pages);
+      font-family: Arial, sans-serif;
+      font-size: 8.5px;
+      color: #8A8F81;
+    }
+  }
+  :root{
+    --soil-950:#1E241C; --field-600:#4A6741; --field-100:#E3E9DC;
+    --clay-600:#A8461F; --clay-100:#F3DCCB; --amber-600:#B8862B; --amber-100:#F3E6C4;
+    --paper:#F6F5EF; --line:#D8D7CA; --ink:#20241E; --ink-soft:#5B6156;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:Arial, sans-serif;color:var(--ink);font-size:10.5px;line-height:1.5;}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:2px solid var(--soil-950);margin-bottom:20px;}
+  .brand{font-family:Georgia, serif;font-size:15px;font-weight:bold;color:var(--soil-950);}
+  .brand-sub{font-family:'Courier New', monospace;font-size:8.5px;letter-spacing:0.05em;text-transform:uppercase;color:var(--field-600);margin-top:2px;}
+  .header-meta{text-align:right;font-size:9px;color:var(--ink-soft);line-height:1.6;}
+  h1{font-family:Georgia, serif;font-size:19px;font-weight:bold;color:var(--soil-950);margin:0 0 4px;}
+  .subtitle{font-size:10px;color:var(--ink-soft);margin:0 0 22px;}
+  .score-block{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:24px;}
+  .score-main{background:var(--soil-950);color:#fff;padding:18px 22px;width:150px;flex-shrink:0;}
+  .score-num{font-family:Georgia, serif;font-size:34px;font-weight:bold;line-height:1;}
+  .score-num span{font-size:16px;font-weight:normal;color:#B7BEAC;}
+  .score-caption{font-family:'Courier New', monospace;font-size:8px;text-transform:uppercase;letter-spacing:0.05em;color:#B7BEAC;margin-top:6px;}
+  .score-detail{padding:16px 20px;flex:1;}
+  .score-detail-title{font-family:Georgia, serif;font-weight:bold;font-size:11.5px;color:var(--soil-950);margin-bottom:6px;}
+  .score-detail p{margin:0;font-size:9.5px;color:var(--ink-soft);}
+  .tally-row{display:flex;gap:16px;margin-top:10px;}
+  .tally-item{font-size:9px;color:var(--ink-soft);}
+  .tally-num{font-family:Georgia, serif;font-weight:bold;font-size:13px;}
+  .tally-num.major{color:var(--clay-600);} .tally-num.minor{color:var(--amber-600);} .tally-num.ok{color:var(--field-600);}
+  .method-box{background:var(--field-100);border-radius:5px;padding:10px 14px;font-size:9px;color:#2E3A28;margin-bottom:24px;line-height:1.5;}
+  h2.section-title{font-family:Georgia, serif;font-size:13.5px;color:var(--soil-950);border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 14px;}
+  .gap-card{border:1px solid var(--line);border-left:4px solid var(--clay-600);border-radius:4px;padding:13px 15px;margin-bottom:12px;page-break-inside:avoid;}
+  .gap-card.minor{border-left-color:var(--amber-600);}
+  .gap-card.ok{border-left-color:var(--field-600);}
+  .gap-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .gap-title{font-family:Georgia, serif;font-weight:bold;font-size:11.5px;color:var(--soil-950);}
+  .gap-tags{text-align:right;}
+  .tag{display:inline-block;font-family:'Courier New', monospace;font-size:7.5px;font-weight:bold;letter-spacing:0.02em;text-transform:uppercase;border-radius:3px;padding:2px 6px;margin-left:4px;}
+  .tag-element{background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);}
+  .tag-major{background:var(--clay-100);color:var(--clay-600);}
+  .tag-minor{background:var(--amber-100);color:var(--amber-600);}
+  .tag-ok{background:var(--field-100);color:var(--field-600);}
+  .gap-text{font-size:9.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .gap-action{background:var(--paper);border-left:2.5px solid var(--field-600);padding:7px 10px;font-size:9.5px;color:var(--soil-950);border-radius:3px;margin-bottom:6px;}
+  .gap-form{font-family:'Courier New', monospace;font-size:8.5px;color:var(--ink-soft);}
+  .closing{margin-top:26px;background:var(--soil-950);color:#fff;border-radius:6px;padding:18px 20px;page-break-inside:avoid;}
+  .closing h3{font-family:Georgia, serif;font-size:13px;margin:0 0 6px;}
+  .closing p{font-size:9.5px;color:#C7CEC1;line-height:1.55;margin:0 0 10px;}
+  .closing-contact{font-family:'Courier New', monospace;font-size:9px;color:#fff;}
+  .disclaimer{margin-top:16px;font-size:8px;color:var(--ink-soft);line-height:1.5;border-top:1px solid var(--line);padding-top:10px;}
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <div class="brand">QualityTrace</div>
+      <div class="brand-sub">Compliance for growers · Victoria, AU</div>
+    </div>
+    <div class="header-meta">
+      Report generated: {{ fecha }}<br>
+      Reference standard: Freshcare FSQ4.2<br>
+      Prepared for: {{ predio or "Grower" }}
+    </div>
+  </div>
+
+  <h1>Compliance Self-Assessment Report</h1>
+  <p class="subtitle">A comparison of your current practices against the Elements required by Freshcare FSQ4.2.</p>
+
+  <div class="score-block">
+    <div class="score-main">
+      <div class="score-num">{{ resultado.overall_pct }}<span>%</span></div>
+      <div class="score-caption">Readiness level</div>
+    </div>
+    <div class="score-detail">
+      <div class="score-detail-title">Summary of your result</div>
+      <p>Of the 5 areas assessed, {{ resultado.tally.Major + resultado.tally.Minor }} have active non-conformances.</p>
+      <div class="tally-row">
+        <div class="tally-item"><span class="tally-num major">{{ resultado.tally.Major }}</span> Major NC</div>
+        <div class="tally-item"><span class="tally-num minor">{{ resultado.tally.Minor }}</span> Minor NC</div>
+        <div class="tally-item"><span class="tally-num ok">{{ resultado.tally.ok }}</span> Conformant</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="method-box">
+    This assessment was built on the Freshcare Food Safety &amp; Quality Standard — Edition 4.2, and covers
+    {{ resultado.elements_covered }} of the {{ resultado.total_elements }} official Elements of the standard
+    (~{{ resultado.coverage_pct }}%). We classify each finding as <b>Major</b> or <b>Minor</b> — the standard also
+    defines a <b>Critical</b> level, but that can only be confirmed with an on-site assessment, so it isn't part of
+    this self-assessment. This report is indicative and helps you prepare — it doesn't replace an official
+    Freshcare audit or serve as compliance evidence on its own.
+  </div>
+
+  <h2 class="section-title">Detail by area</h2>
+
+  {% for cat in resultado.breakdown %}
+    {% if cat.status == 'green' %}
+      <div class="gap-card ok">
+        <div class="gap-head">
+          <div class="gap-title">{{ cat.label }}</div>
+          <div class="gap-tags">
+            <span class="tag tag-element">Element {{ cat.element }}</span>
+            <span class="tag tag-ok">Conformant</span>
+          </div>
+        </div>
+        <div class="gap-text">Good compliance level in this area — keep checking and documenting at the same frequency.</div>
+      </div>
+    {% else %}
+      {% set sev_class = 'minor' if cat.severity == 'Minor' else '' %}
+      {% set tag_class = 'tag-minor' if cat.severity == 'Minor' else 'tag-major' %}
+      <div class="gap-card {{ sev_class }}">
+        <div class="gap-head">
+          <div class="gap-title">{{ cat.label }}</div>
+          <div class="gap-tags">
+            <span class="tag tag-element">Element {{ cat.element }}</span>
+            <span class="tag {{ tag_class }}">{{ cat.severity }} NC</span>
+          </div>
+        </div>
+        <div class="gap-text">{{ cat.text }}</div>
+        <div class="gap-action"><b>Recommended action:</b> {{ cat.action }}</div>
+        <div class="gap-form">Required record: {{ cat.form }}</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <div class="closing">
+    <h3>Ready to close these gaps before your next audit?</h3>
+    <p>This report shows you what's missing and which record the standard requires — implementing it consistently is the next step. If you'd like support putting it in place (on-farm guidance or a digital record system), let's talk.</p>
+    <div class="closing-contact">qualitytrace.au@gmail.com · joseportal.github.io/services</div>
+  </div>
+
+  <div class="disclaimer">
+    QualityTrace is not affiliated with Freshcare Ltd. or Agriculture Victoria. This report is an indicative self-assessment tool based on publicly available information about the Freshcare FSQ4.2 standard (edition current as of this report's date) and does not constitute legal advice or certification. Always verify current requirements directly with Freshcare or your Certification Body.
+  </div>
+
+</body>
+</html>
