@@ -1,0 +1,19 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every Monday and Thursday at 3:00 AM UTC — well inside the 7-day pause window
+    - cron: '0 3 * * 1,4'
+  workflow_dispatch:
+    # Allows manually triggering this workflow from the Actions tab, for testing
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase to keep the project active
+        run: |
+          curl -s -o /dev/null -w "HTTP status: %{http_code}\n" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/traceability?select=id&limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
