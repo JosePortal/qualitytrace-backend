@@ -8,7 +8,7 @@ automática, y un cambio que rompa una regla no pasa a main.
 | --- | --- | --- |
 | R1 | Todo "sí" da 100% y las 5 categorías en verde; todo "no" da 0% y todas en rojo (3 Major, 2 Minor) | tests/test_diagnostico.py |
 | R2 | Cada respuesta vale: sí 2, parcial 1, no 0. Cada categoría tiene 2 preguntas (máximo 4 puntos) | tests/test_diagnostico.py |
-| R3 | Color por categoría: verde desde 75%, ámbar desde 40%, rojo por debajo | tests/test_diagnostico.py |
+| R3 | Color por categoría, con 2 preguntas (4 puntos): 3 o 4 puntos verde, 2 puntos ámbar, 0 o 1 punto rojo. En el código los cortes son 75% y 40% | tests/test_diagnostico.py |
 | R4 | Una pregunta sin responder o con un valor desconocido cuenta como "no" | tests/test_diagnostico.py |
 | R5 | Una categoría roja o ámbar trae su texto, su acción y su Form; una verde no trae brecha | tests/test_diagnostico.py |
 | R6 | Las categorías, Forms, acciones y textos del sitio y del backend son los mismos | tests/test_espejo_sitio.py |

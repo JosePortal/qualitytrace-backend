@@ -64,6 +64,10 @@ def test_r5_brecha_trae_texto_accion_y_form_segun_color():
     assert r["traceability"]["form"] == "Form – F13 Harvest, packing and dispatch record"
     assert r["chemicals"]["form"] == "Form – F4 Chemical inventory"
     assert "text" in r["traceability"] and "action" in r["traceability"]
+    # ámbar trae su propio texto y acción, distintos de los del rojo
+    chem = next(c for c in CATEGORIES if c["id"] == "chemicals")["gaps"]["amber"]
+    assert r["chemicals"]["text"] == chem["text"]
+    assert r["chemicals"]["action"] == chem["action"]
 
 
 def test_r5_verde_no_trae_brecha():

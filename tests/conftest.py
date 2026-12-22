@@ -15,6 +15,23 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 
+def pytest_sessionfinish(session, exitstatus):
+    """En GitHub (PRUEBAS_SIN_SALTOS=1) una prueba saltada cuenta como fallo.
+
+    Así, si falta una librería en la imagen o el archivo del sitio cambia de
+    lugar, la revisión queda en rojo en vez de pasar en verde sin probar.
+    """
+    if os.environ.get("PRUEBAS_SIN_SALTOS") != "1":
+        return
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    skipped = reporter.stats.get("skipped", []) if reporter else []
+    if skipped:
+        reporter.write_line(
+            f"ERROR: {len(skipped)} prueba(s) saltada(s); en GitHub no se permite saltar pruebas."
+        )
+        session.exitstatus = 1
+
+
 class FakeQuery:
     """Imita la cadena supabase.table(...).select(...).eq(...).execute()."""
 

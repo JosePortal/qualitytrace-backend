@@ -36,5 +36,6 @@ jobs:
           docker run --rm \
             -v "$PWD:/code" \
             -e FRONTEND_PATH=/code/frontend \
+            -e PRUEBAS_SIN_SALTOS=1 \
             qualitytrace-backend \
             sh -c "pip install --no-cache-dir -r requirements-dev.txt && python -m pytest -v -rxs"
