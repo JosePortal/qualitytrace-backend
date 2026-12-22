@@ -130,4 +130,6 @@ def create_assessment(payload: AssessmentRequest):
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    # Render pone el commit desplegado en RENDER_GIT_COMMIT. Así se puede
+    # comprobar desde fuera qué versión de main está corriendo.
+    return {"status": "ok", "version": os.environ.get("RENDER_GIT_COMMIT", "desconocida")}

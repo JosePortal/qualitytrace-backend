@@ -86,3 +86,17 @@ pasar a un plan pago para evitar esa demora inicial.
 - [ ] Guardar las respuestas completas (no solo el email/score) si más
       adelante quieres analizar qué brechas son más comunes entre productores
 - [ ] Endpoint de salud (`/health`) ya incluido — útil para monitoreo simple
+
+## Cómo se hacen los cambios
+
+Cada cambio va en una rama y entra a `main` por pull request, con las pruebas
+en verde. Lo que el sistema debe hacer está en `docs/REGLAS.md`; cada cambio
+deja su ficha en `cambios/` y, al llegar a producción, una fila en
+`VERSIONES.md`. Los cambios de la base van en `supabase/migrations/`.
+
+Para correr las pruebas en local:
+
+```bash
+pip install -r requirements-dev.txt
+FRONTEND_PATH=../joseportal.github.io python -m pytest
+```
