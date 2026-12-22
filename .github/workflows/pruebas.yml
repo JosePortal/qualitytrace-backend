@@ -1,0 +1,40 @@
+name: Pruebas
+
+# Corre todas las pruebas en cada pull request hacia main y en cada cambio
+# que entra a main. Usa la misma imagen Docker que Render, así WeasyPrint
+# se prueba con las mismas librerías de sistema que en producción.
+# No usa ninguna clave: Supabase y Resend están simulados en las pruebas.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el backend
+        uses: actions/checkout@v4
+
+      - name: Descargar el sitio (para comparar el cuestionario)
+        uses: actions/checkout@v4
+        with:
+          repository: JosePortal/joseportal.github.io
+          path: frontend
+
+      - name: Construir la imagen de Render
+        run: docker build -t qualitytrace-backend .
+
+      - name: Correr las pruebas dentro de la imagen
+        run: |
+          docker run --rm \
+            -v "$PWD:/code" \
+            -e FRONTEND_PATH=/code/frontend \
+            qualitytrace-backend \
+            sh -c "pip install --no-cache-dir -r requirements-dev.txt && python -m pytest -v -rxs"
